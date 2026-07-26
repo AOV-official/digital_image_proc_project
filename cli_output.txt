@@ -1,0 +1,115 @@
+(.venv) user@user-T6AX:~/文档/project$ /home/user/文档/project/.venv/bin/python /home/user/文档/project/test_fdd_gan.py
+/home/user/文档/project/test_fdd_gan.py:78: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  G.load_state_dict(torch.load(checkpoint, map_location=device))
+100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 20261/20261 [06:00<00:00, 56.23it/s]
+
+==============================
+Test Images: 20261
+PSNR: 31.6534
+SSIM: 0.9681
+L1: 0.019356
+Inference Time: 9.355 ms/image
+FPS: 106.89
+==============================
+
+
+
+(.venv) user@user-T6AX:~/文档/project$ /home/user/文档/project/.venv/bin/python /home/user/文档/project/test_baseline.py
+Baseline UNet loaded
+100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 20261/20261 [05:40<00:00, 59.50it/s]
+
+==============================
+Baseline UNet Test
+Test Images: 20261
+PSNR: 34.5855
+SSIM: 0.9689
+L1: 0.009942
+Inference Time: 7.844 ms/image
+FPS: 127.48
+==============================
+
+
+
+
+
+
+
+
+
+(.venv) user@user-T6AX:~/文档/project$ /home/user/文档/project/.venv/bin/python /home/user/文档/project/eval_lpips.py --gt ./data_set/CelebA_Mosaic_Dataset/test/unmosaiced/ \
+--mosaic ./data_set/CelebA_Mosaic_Dataset/test/mosaiced/ \
+--restored ./test_results/ \
+--gpu 0
+======================================================================
+LPIPS Evaluation
+======================================================================
+Ground Truth folder:
+./data_set/CelebA_Mosaic_Dataset/test/unmosaiced/
+
+Mosaic folder:
+./data_set/CelebA_Mosaic_Dataset/test/mosaiced/
+
+Restored folder:
+./test_results/
+======================================================================
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/home/user/文档/project/.venv/lib/python3.12/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/user/文档/project/.venv/lib/python3.12/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /home/user/文档/project/.venv/lib/python3.12/site-packages/lpips/weights/v0.1/alex.pth
+/home/user/文档/project/.venv/lib/python3.12/site-packages/lpips/lpips.py:107: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  self.load_state_dict(torch.load(model_path, map_location='cpu'), strict=False)
+
+Start evaluating...
+
+100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 20261/20261 [02:25<00:00, 138.88it/s]
+
+
+======================================================================
+Images evaluated: 20261
+
+Average LPIPS (Mosaic -> GT): 0.078201
+Average LPIPS (Restored -> GT): 0.043917
+
+LPIPS improvement:0.034284
+======================================================================
+
+
+
+
+(.venv) user@user-T6AX:~/文档/project$ /home/user/文档/project/.venv/bin/python /home/user/文档/project/eval_lpips.py --gt ./data_set/CelebA_Mosaic_Dataset/test/unmosaiced/ --mosaic ./data_set/CelebA_Mosaic_Dataset/test/mosaiced/ --restored ./baseline_test_results/ --gpu 0
+======================================================================
+LPIPS Evaluation
+======================================================================
+Ground Truth folder:
+./data_set/CelebA_Mosaic_Dataset/test/unmosaiced/
+
+Mosaic folder:
+./data_set/CelebA_Mosaic_Dataset/test/mosaiced/
+
+Restored folder:
+./baseline_test_results/
+======================================================================
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/home/user/文档/project/.venv/lib/python3.12/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/user/文档/project/.venv/lib/python3.12/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /home/user/文档/project/.venv/lib/python3.12/site-packages/lpips/weights/v0.1/alex.pth
+/home/user/文档/project/.venv/lib/python3.12/site-packages/lpips/lpips.py:107: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  self.load_state_dict(torch.load(model_path, map_location='cpu'), strict=False)
+
+Start evaluating...
+
+100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 20261/20261 [02:01<00:00, 166.41it/s]
+
+
+======================================================================
+Images evaluated: 20261
+
+Average LPIPS (Mosaic -> GT): 0.078201
+Average LPIPS (Restored -> GT): 0.050399
+
+LPIPS improvement:0.027802
+======================================================================

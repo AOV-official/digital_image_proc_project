@@ -1,0 +1,13 @@
+.venv/
+
+.CelebA/
+
+source/__pycache__/
+
+data_set/
+
+__pycache__/
+
+test_results/*.jpg
+
+baseline_test_results/*.jpg
